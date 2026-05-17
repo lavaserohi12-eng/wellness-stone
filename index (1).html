@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Wellness Stone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0d0f14;color:#e8e9f0;min-height:100vh;display:flex;justify-content:center;padding:24px 16px 60px}
+.app{width:100%;max-width:420px;padding-top:16px}
+.header{text-align:center;margin-bottom:28px}
+.stone{width:50px;height:50px;background:linear-gradient(135deg,#f5a623,#e07a88);border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+h1{font-size:24px;font-weight:700}
+.sub{font-size:13px;color:#6b7280;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#1e2330;border:1px solid rgba(255,255,255,0.07);border-radius:100px;padding:4px 12px;font-size:11px;color:#6b7280;margin-top:10px}
+.dot{width:6px;height:6px;background:#84b59f;border-radius:50%}
+.prog{margin-bottom:20px}
+.prog-meta{display:flex;justify-content:space-between;font-size:11px;color:#6b7280;margin-bottom:6px;text-transform:uppercase}
+.track{height:3px;background:#1e2330;border-radius:2px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#f5a623,#e07a88);border-radius:2px;transition:width .5s}
+.card{background:#161921;border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:24px;margin-bottom:12px}
+h2{font-size:19px;margin-bottom:6px}
+.hint{font-size:13px;color:#6b7280;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.chip{background:#1e2330;border:1.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-size:12px;color:#6b7280;transition:all .2s}
+.chip span{display:block;font-size:20px;margin-bottom:3px}
+.chip:hover,.chip.on{border-color:#f5a623;color:#f5a623;background:rgba(245,166,35,.1)}
+input[type=text],textarea{width:100%;background:#1e2330;border:1.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:11px 14px;color:#e8e9f0;font-family:inherit;font-size:14px;outline:none}
+input[type=text]:focus,textarea:focus{border-color:#f5a623}
+input[type=text]::placeholder,textarea::placeholder{color:#6b7280}
+textarea{resize:none}
+.big{font-size:42px;font-weight:700;margin-bottom:12px}
+.big small{font-size:16px;color:#6b7280;font-weight:400}
+input[type=range]{width:100%;height:4px;-webkit-appearance:none;background:#1e2330;border-radius:2px;outline:none;margin-bottom:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:#f5a623;border-radius:50%;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:#6b7280}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.row.one{grid-template-columns:1fr}
+.btn{padding:13px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.sec{background:#1e2330;color:#6b7280;border:1px solid rgba(255,255,255,0.07)}
+.sec:hover{color:#e8e9f0}
+.pri{background:#f5a623;color:#0d0f14}
+.pri:hover{background:#f7b944;transform:translateY(-1px)}
+.pri:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.resp{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);border-radius:20px;padding:20px;margin-bottom:12px}
+.eye{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#f5a623;margin-bottom:8px}
+.resp p{font-size:15px;line-height:1.7;font-weight:300}
+.fbrow{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(245,166,35,.2)}
+.fb{flex:1;padding:9px 4px;background:#1e2330;border:1px solid rgba(255,255,255,0.07);border-radius:12px;color:#6b7280;font-size:12px;cursor:pointer;text-align:center;transition:all .2s}
+.fb span{display:block;font-size:17px;margin-bottom:2px}
+.fb:hover,.fb.on{border-color:#f5a623;color:#f5a623;background:rgba(245,166,35,.1)}
+.persona{background:rgba(132,181,159,.1);border:1px solid rgba(132,181,159,.2);border-radius:20px;padding:18px;margin-bottom:12px}
+.persona .eye{color:#84b59f}
+.pl{font-size:10px;color:#6b7280;text-transform:uppercase;margin-bottom:2px}
+.pv{font-size:13px;font-weight:300;margin-bottom:10px}
+.hentry{background:#161921;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px;margin-bottom:8px}
+.htag{display:inline-block;background:#1e2330;border-radius:6px;padding:2px 8px;font-size:11px;color:#6b7280;margin-right:4px}
+.htag.m{color:#f5a623}
+.hnote{font-size:12px;color:#6b7280;margin-top:6px;font-weight:300}
+.hresp{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07);opacity:.8}
+.hdate{font-size:10px;color:#6b7280;margin-bottom:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#161921;border:1px solid rgba(255,255,255,0.07);border-radius:100px;padding:10px 20px;font-size:13px;transition:transform .3s,opacity .3s;z-index:999;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:#f5a623;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ssetup{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.ssetup h2{font-size:26px;margin-bottom:10px}
+.ssetup p{font-size:14px;color:#6b7280;max-width:300px;line-height:1.6;margin-bottom:24px}
+.sinput{width:100%;max-width:340px;background:#161921;border:1.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:13px 16px;color:#e8e9f0;font-family:inherit;font-size:14px;outline:none;margin-bottom:10px}
+.sinput:focus{border-color:#f5a623}
+.snote{font-size:11px;color:#6b7280;margin-top:14px;line-height:1.6;max-width:280px}
+.lnk{background:none;border:none;color:#6b7280;font-size:12px;padding:8px 16px;border-radius:100px;cursor:pointer;border:1px solid rgba(255,255,255,0.07)}
+.lnk:hover{color:#e8e9f0}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app" id="app"></div>
+<script>
+const SUPABASE_URL='https://tigammxoikrjkdgusinj.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpZ2FtbXhvaWtyamtkZ3VzaW5qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMjgwMTgsImV4cCI6MjA5NDYwNDAxOH0.5UMQC9qNIRHD8Tx5UjQFx3mKSXfu_VTcBdxcB75DQbs';
+const GROQ_KEY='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';
+
+const api=async(table)=>({
+  _t:table,_f:[],_o:null,_l:null,
+  eq(c,v){this._f.push(`${c}=eq.${v}`);return this},
+  order(c,o={}){this._o={c,...o};return this},
+  limit(n){this._l=n;return this},
+  _url(s='*'){let u=`${SUPABASE_URL}/rest/v1/${this._t}?select=${s}`;if(this._f.length)u+='&'+this._f.join('&');if(this._o)u+=`&order=${this._o.c}.${this._o.ascending===false?'desc':'asc'}`;if(this._l)u+=`&limit=${this._l}`;return u},
+  _h(e={}){return{'apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,'Content-Type':'application/json','Prefer':'return=representation',...e}},
+  async get(s='*'){const r=await fetch(this._url(s),{headers:this._h()});const d=await r.json();return{data:r.ok?d:null,error:r.ok?null:d}},
+  async insert(row){const r=await fetch(`${SUPABASE_URL}/rest/v1/${this._t}`,{method:'POST',headers:this._h(),body:JSON.stringify(row)});const d=await r.json();return{data:r.ok?(Array.isArray(d)?d[0]:d):null,error:r.ok?null:d}},
+  async update(p){let u=`${SUPABASE_URL}/rest/v1/${this._t}?`;if(this._f.length)u+=this._f.join('&');const r=await fetch(u,{method:'PATCH',headers:this._h(),body:JSON.stringify(p)});return{error:r.ok?null:await r.json()}},
+  async upsert(row,oc){const r=await fetch(`${SUPABASE_URL}/rest/v1/${this._t}?on_conflict=${oc}`,{method:'POST',headers:this._h({'Prefer':'return=representation,resolution=merge-duplicates'}),body:JSON.stringify(row)});const d=await r.json();return{data:r.ok?(Array.isArray(d)?d[0]:d):null,error:r.ok?null:d}}
+});
+
+let UID=null;
+let S={screen:'setup',step:1,mood:'',anxiety:5,loneliness:5,note:'',response:null,lastId:null,persona:null,entries:[],loading:false,fbSent:false};
+
+const uid=()=>'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const fmt=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const toast=(m,d=2800)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d)};
+const render=()=>{document.getElementById('app').innerHTML=html();attach()};
+
+async function load(){
+  if(!UID)return;
+  const[e,p]=await Promise.all([(await api('emotional_checkins')).eq('user_id',UID).order('created_at',{ascending:false}).limit(20).get(),(await api('persona_memory')).eq('user_id',UID).order('updated_at',{ascending:false}).limit(1).get()]);
+  if(e.data)S.entries=e.data;
+  if(p.data&&p.data.length)S.persona=p.data[0];
+}
+
+async function save(){
+  S.loading=true;render();
+  const resp=await aiResp();
+  const{data,error}=await(await api('emotional_checkins')).insert({user_id:UID,mood:S.mood,anxiety_level:S.anxiety,loneliness_level:S.loneliness,note:S.note,companion_response:resp,created_at:new Date().toISOString()});
+  if(error){toast('Save failed');S.loading=false;render();return}
+  await(await api('persona_memory')).upsert({user_id:UID,summary:`${S.mood} mood, anxiety ${S.anxiety}/10, loneliness ${S.loneliness}/10.`,soothing_style:S.anxiety>6?'Needs grounding':'Benefits from acknowledgment',known_patterns:`Last: ${S.mood}`,updated_at:new Date().toISOString()},'user_id');
+  S.response=resp;S.lastId=data?.id;S.loading=false;S.screen='response';S.fbSent=false;
+  await load();render();
+}
+
+async function aiResp(){
+  try{
+    const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${GROQ_KEY}`},body:JSON.stringify({model:'llama3-8b-8192',messages:[{role:'user',content:`You are a warm companion for a student wellness app. The student's check-in:\n- Mood: ${S.mood}\n- Anxiety: ${S.anxiety}/10\n- Loneliness: ${S.loneliness}/10\n- Today: "${S.note}"\n\nWrite a warm, personal 2-3 sentence response. Be specific to what they shared. No therapy mentions. No generic phrases.`}],max_tokens:120,temperature:0.7})});
+    const d=await r.json();
+    if(d.choices?.[0])return d.choices[0].message.content.trim();
+  }catch(e){console.error(e)}
+  const fb={ha:["It sounds like today carried a lot of weight. You showed up tonight — that matters more than it might feel right now.","High anxiety nights are exhausting. Take a slow breath — you don't have to solve anything right now."],lo:["Loneliness is a real ache, not a weakness. You're here, and that counts.","Some nights the quiet gets too loud. Tomorrow holds new chances for connection."],ca:["There's something gentle about tonight's check-in. Holding pockets of calm is its own skill.","A calmer night is worth acknowledging. It's okay to set things down for a moment."],df:["Thank you for taking 90 seconds for yourself. You paused to reflect — that's the whole practice.","You checked in with yourself tonight. That small act of self-awareness is worth more than it sounds."]};
+  let pool=S.anxiety>=7?fb.ha:S.loneliness>=7?fb.lo:(S.anxiety<=3&&S.loneliness<=3)?fb.ca:fb.df;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+async function saveFb(f){
+  if(!S.lastId)return;
+  await(await api('emotional_checkins')).eq('id',S.lastId).update({response_feedback:f,response_feedback_at:new Date().toISOString()});
+  S.fbSent=true;toast('Feedback saved 💛');render();
+}
+
+const moods=[{l:'Calm',e:'😌'},{l:'Anxious',e:'😰'},{l:'Lonely',e:'🫂'},{l:'Tired',e:'😴'},{l:'Happy',e:'😊'},{l:'Numb',e:'😶'},{l:'Sad',e:'😢'},{l:'Hopeful',e:'🌱'}];
+
+function html(){
+  if(S.screen==='setup')return`<div class="ssetup"><div class="stone">🪨</div><h2>AI Wellness Stone</h2><p>Your 90-second nightly ritual. Enter your name to begin.</p><input class="sinput" id="ni" type="text" placeholder="Your first name (e.g. Lava)" maxlength="40"><button class="btn pri" id="sb" style="width:100%;max-width:340px" disabled>Begin Tonight's Ritual</button><p class="snote">A unique ID is created for your device and stored locally.</p></div>`;
+  if(S.screen==='checkin')return checkinHtml();
+  if(S.screen==='response')return responseHtml();
+  if(S.screen==='history')return historyHtml();
+}
+
+function checkinHtml(){
+  const steps=['Mood','Anxiety','Loneliness','Your Day'];
+  let c='';
+  if(S.step===1){
+    const lv=S.anxiety<=3?'Low':S.anxiety<=6?'Moderate':'High';
+    c=`<h2>What's the main feeling tonight?</h2><p class="hint">Pick one or type your own.</p><div class="grid">${moods.map(m=>`<div class="chip${S.mood===m.l?' on':''}" data-m="${m.l}"><span>${m.e}</span>${m.l}</div>`).join('')}</div><input type="text" id="cm" placeholder="Or type a feeling..." value="${moods.find(m=>m.l===S.mood)?'':S.mood}" maxlength="40" style="margin-bottom:0"><div class="row one" style="margin-top:16px"><button class="btn pri" id="n1" ${S.mood?'':'disabled'}>Next →</button></div>`;
+  }else if(S.step===2){
+    const lv=S.anxiety<=3?'Low':S.anxiety<=6?'Moderate':'High';
+    c=`<h2>Anxiety level?</h2><p class="hint">How much are worries weighing on you?</p><div class="big">${S.anxiety}<small>/10</small></div><div style="text-align:right;margin-bottom:12px;font-size:12px;color:${S.anxiety<=3?'#84b59f':S.anxiety<=6?'#f5a623':'#e07a88'}">${lv}</div><input type="range" id="as" min="1" max="10" value="${S.anxiety}"><div class="ticks"><span>1 — Barely there</span><span>10 — Overwhelming</span></div><div class="row" style="margin-top:20px"><button class="btn sec" id="bb">← Back</button><button class="btn pri" id="n2">Next →</button></div>`;
+  }else if(S.step===3){
+    const lv=S.loneliness<=3?'Connected':S.loneliness<=6?'Somewhat alone':'Very lonely';
+    c=`<h2>How lonely do you feel?</h2><p class="hint">Just what's true right now.</p><div class="big">${S.loneliness}<small>/10</small></div><div style="text-align:right;margin-bottom:12px;font-size:12px;color:${S.loneliness<=3?'#84b59f':S.loneliness<=6?'#f5a623':'#e07a88'}">${lv}</div><input type="range" id="ls" min="1" max="10" value="${S.loneliness}"><div class="ticks"><span>1 — Surrounded</span><span>10 — Completely alone</span></div><div class="row" style="margin-top:20px"><button class="btn sec" id="bb">← Back</button><button class="btn pri" id="n3">Next →</button></div>`;
+  }else{
+    c=`<h2>What happened today?</h2><p class="hint">One sentence is enough.</p><textarea id="no" rows="5" placeholder="e.g. Tough lecture, then a good call with a friend...">${S.note}</textarea><div class="row" style="margin-top:14px"><button class="btn sec" id="bb">← Back</button><button class="btn pri" id="sub" ${S.note.trim()?'':'disabled'}>${S.loading?'<span class="spin"></span>Saving...':'Finish Ritual ✓'}</button></div>`;
+  }
+  return`<div class="header"><div class="stone">🪨</div><h1>90-Second Ritual</h1><div class="pill"><span class="dot"></span>${UID?UID.slice(0,8)+'...':''}</div></div><div class="prog"><div class="prog-meta"><span>${steps[S.step-1]}</span><span>${S.step} of 4</span></div><div class="track"><div class="fill" style="width:${S.step/4*100}%"></div></div></div><div class="card">${c}</div><div style="text-align:center;margin-top:4px"><button class="lnk" id="hb">View history →</button></div>`;
+}
+
+function responseHtml(){
+  return`<div class="header"><div class="stone">🪨</div><h1>AI Wellness Stone</h1><p class="sub">Ritual complete</p></div><div class="resp"><p class="eye">✦ Your companion</p><p>${S.response}</p>${S.fbSent?'<div style="margin-top:12px;font-size:12px;color:#84b59f;padding-top:12px;border-top:1px solid rgba(245,166,35,.2)">✓ Feedback saved</div>':'<div class="fbrow"><button class="fb" data-f="helped"><span>👍</span>Helped</button><button class="fb" data-f="neutral"><span>😐</span>Neutral</button><button class="fb" data-f="did_not_help"><span>👎</span>Didn\'t help</button></div>'}</div>${S.persona?`<div class="persona"><p class="eye">◈ What I'm learning about you</p><div class="pl">Last pattern</div><div class="pv">${S.persona.summary}</div><div class="pl">Support style</div><div class="pv">${S.persona.soothing_style}</div></div>`:''}<div class="row one"><button class="btn pri" id="nc">Start a new check-in</button></div><div style="text-align:center;margin-top:10px"><button class="lnk" id="hb">View history →</button></div>`;
+}
+
+function historyHtml(){
+  return`<div class="header"><div class="stone">🪨</div><h1>Your History</h1><p class="sub">${S.entries.length} check-in${S.entries.length!==1?'s':''} recorded</p></div><div style="margin-bottom:14px"><button class="lnk" id="bc">← Back</button></div>${S.persona?`<div class="persona" style="margin-bottom:14px"><p class="eye">◈ Your profile</p><div class="pl">Summary</div><div class="pv">${S.persona.summary}</div><div class="pl">Support style</div><div class="pv">${S.persona.soothing_style}</div></div>`:''}<div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6b7280;margin-bottom:10px">Recent Check-ins</div>${S.entries.length===0?'<div class="card" style="text-align:center;color:#6b7280">No check-ins yet.</div>':S.entries.map(e=>`<div class="hentry"><div class="hdate">${fmt(e.created_at)}</div><span class="htag m">${e.mood}</span><span class="htag">Anxiety ${e.anxiety_level}/10</span><span class="htag">Lonely ${e.loneliness_level}/10</span>${e.note?`<div class="hnote">"${e.note}"</div>`:''} ${e.companion_response?`<div class="hresp">🪨 ${e.companion_response.slice(0,100)}${e.companion_response.length>100?'…':''}</div>`:''}</div>`).join('')}`;
+}
+
+function attach(){
+  const ni=document.getElementById('ni'),sb=document.getElementById('sb');
+  if(ni){ni.addEventListener('input',()=>sb.disabled=ni.value.trim().length<2);ni.addEventListener('keydown',e=>{if(e.key==='Enter'&&ni.value.trim().length>=2)sb.click()});}
+  if(sb)sb.addEventListener('click',async()=>{const n=ni.value.trim();if(!n)return;let id=localStorage.getItem('ws_'+n.toLowerCase());if(!id){id=uid();localStorage.setItem('ws_'+n.toLowerCase(),id);}UID=id;S.screen='checkin';S.step=1;render();await load();render();});
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{S.mood=c.dataset.m;render()}));
+  const cm=document.getElementById('cm');if(cm)cm.addEventListener('input',()=>{S.mood=cm.value;document.getElementById('n1').disabled=!S.mood.trim()});
+  const n1=document.getElementById('n1');if(n1)n1.addEventListener('click',()=>{S.step=2;render()});
+  const n2=document.getElementById('n2');if(n2)n2.addEventListener('click',()=>{S.step=3;render()});
+  const n3=document.getElementById('n3');if(n3)n3.addEventListener('click',()=>{S.step=4;render()});
+  const bb=document.getElementById('bb');if(bb)bb.addEventListener('click',()=>{S.step--;render()});
+  const as=document.getElementById('as');if(as)as.addEventListener('input',()=>{S.anxiety=+as.value;render()});
+  const ls=document.getElementById('ls');if(ls)ls.addEventListener('input',()=>{S.loneliness=+ls.value;render()});
+  const no=document.getElementById('no');if(no)no.addEventListener('input',()=>{S.note=no.value;document.getElementById('sub').disabled=!S.note.trim()||S.loading});
+  const sub=document.getElementById('sub');if(sub)sub.addEventListener('click',save);
+  document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>saveFb(b.dataset.f)));
+  const nc=document.getElementById('nc');if(nc)nc.addEventListener('click',()=>{S={...S,screen:'checkin',step:1,mood:'',anxiety:5,loneliness:5,note:'',response:null,lastId:null,fbSent:false};render()});
+  const hb=document.getElementById('hb');if(hb)hb.addEventListener('click',()=>{S.screen='history';render()});
+  const bc=document.getElementById('bc');if(bc)bc.addEventListener('click',()=>{S.screen=S.response?'response':'checkin';render()});
+}
+render();
+</script>
+</body>
+</html>
